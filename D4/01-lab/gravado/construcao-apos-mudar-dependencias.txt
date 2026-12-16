@@ -1,0 +1,91 @@
+$ docker build -t lab01 .
+$ # (contexto: a linha 'rich' foi acrescentada ao requirements.txt)
+$ docker build -t lab01 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.19kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/python:3.12
+#2 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 840B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 596B done
+#5 DONE 0.1s
+
+#6 [stage-1 1/4] FROM docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#6 resolve docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#6 resolve docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea 0.1s done
+#6 DONE 0.1s
+
+#7 [construcao 1/4] FROM docker.io/library/python:3.12@sha256:cd7c412d000912f29075a1b8803e43cb2f38bb67f104019df526df5ceaf30569
+#7 resolve docker.io/library/python:3.12@sha256:cd7c412d000912f29075a1b8803e43cb2f38bb67f104019df526df5ceaf30569 0.1s done
+#7 DONE 0.1s
+
+#8 [construcao 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [construcao 3/4] COPY requirements.txt .
+#9 DONE 0.1s
+
+#10 [construcao 4/4] RUN mkdir -p /instalado && pip install --no-cache-dir --prefix=/instalado -r requirements.txt
+#10 1.644 Collecting rich (from -r requirements.txt (line 1))
+#10 1.681   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#10 1.696 Collecting markdown-it-py>=2.2.0 (from rich->-r requirements.txt (line 1))
+#10 1.700   Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+#10 1.715 Collecting pygments<3.0.0,>=2.13.0 (from rich->-r requirements.txt (line 1))
+#10 1.719   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#10 1.726 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->-r requirements.txt (line 1))
+#10 1.731   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#10 1.738 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#10 1.766 Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+#10 1.776 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#10 1.877    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 13.1 MB/s eta 0:00:00
+#10 1.879 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#10 1.897 Installing collected packages: pygments, mdurl, markdown-it-py, rich
+#10 2.609 Successfully installed markdown-it-py-4.2.0 mdurl-0.1.2 pygments-2.21.0 rich-15.0.0
+#10 2.609 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 2.657 
+#10 2.657 [notice] A new release of pip is available: 25.0.1 -> 26.2.1
+#10 2.657 [notice] To update, run: pip install --upgrade pip
+#10 DONE 3.0s
+
+#11 [stage-1 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 3/4] COPY --from=construcao /instalado /usr/local
+#12 DONE 0.3s
+
+#13 [stage-1 4/4] COPY src/ ./src/
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.5s done
+#14 exporting manifest sha256:cd6c15555ec175c7aece1ffe49088f97af2d6b842d72c94da5f3d3364b0861be 0.1s done
+#14 exporting config sha256:2fb85902bcc128c83e0acd9abcfae11c5e3581e7f2278d30c3dfafd85f7d71a6 0.0s done
+#14 exporting attestation manifest sha256:a7cecbd1743898d7cb1c646813b101e7d8f1587431327ac479e5392cfb5cf5bf 0.0s done
+#14 exporting manifest list sha256:cd2f4185f8ea3bdb97399e5242636be512b46b2aceb6946e141ba85a66b43ced
+#14 exporting manifest list sha256:cd2f4185f8ea3bdb97399e5242636be512b46b2aceb6946e141ba85a66b43ced 0.0s done
+#14 naming to docker.io/library/lab01:latest done
+#14 unpacking to docker.io/library/lab01:latest
+#14 unpacking to docker.io/library/lab01:latest 0.2s done
+#14 DONE 1.0s
+
+real	0m6.559s
+user	0m0.030s
+sys	0m0.060s
+$ docker images lab01
+IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA
+lab01:latest   04b32f1f0158        206MB         49.8MB        

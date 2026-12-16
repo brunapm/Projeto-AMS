@@ -1,0 +1,6 @@
+# O arquivo de exclusões — escreva-o ANTES da primeira construção
+# (slide 32, item 3). Duas linhas já estão; a terceira está comentada
+# de propósito. Descomente-a quando entender o que ela exclui.
+.env
+.venv/
+.env.example

@@ -1,0 +1,7 @@
+# O modulo de exemplo nao tem dependencia nenhuma -- e de proposito.
+#
+# O arquivo existe vazio porque o exercicio do laboratorio 01 depende dele
+# EXISTIR: o primeiro estagio da imagem copia este arquivo e instala a partir
+# dele, e e justamente a ordem dessas duas linhas que o laboratorio mede.
+# Quando o seu projeto tiver dependencias, elas entram aqui, uma por linha,
+# com a versao fixada (nome==versao).

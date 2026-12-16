@@ -1,0 +1,58 @@
+# ============================================================
+#  wslconfig-exemplo — limite de memória da camada de compatibilidade
+#
+#  Copie este arquivo para o SEU PERFIL com o nome .wslconfig:
+#
+#      copy wslconfig-exemplo %USERPROFILE%\.wslconfig
+#
+#  Depois escolha UMA das linhas "memory=" (remova o # da linha
+#  do tamanho da sua máquina) e rode  wsl --shutdown .
+#
+#  O programa verifica-ambiente.py confere se o arquivo existe
+#  e se tem os três ajustes — mas ele NUNCA escreve aqui: a cópia
+#  e a escolha são suas.
+#
+#  Por que este arquivo existe: sem ele, a camada de compatibilidade
+#  do Windows toma como cache até metade da memória física — 4 GB
+#  numa máquina de 8, 8 GB numa de 16 — e NÃO devolve ao sistema,
+#  nem depois que os
+#  containers param (pesquisa P02 da disciplina). Numa máquina de
+#  8 GB, com os três ajustes, o consumo inerte cai para 200 a 300 MB.
+# ============================================================
+
+[wsl2]
+
+# ---- AJUSTE 1: limite de memória ------------------------------------
+# O que faz: põe um teto na memória que a camada pode tomar.
+# Sem ele: a camada cresce até o teto padrão (metade da memória
+# física) e fica lá, mesmo com tudo parado.
+#
+# O valor depende do tamanho da sua máquina. A conta, apoiada na
+# "Referência de memória" da disciplina (seções 5 e 6): o stack
+# consome cerca de 3,7 GB sob uso com o modelo incluído, e o Windows
+# reserva 2,5 a 3 GB para si. O teto da camada precisa cobrir o
+# primeiro sem tomar do segundo:
+#
+# Máquina de 8 GB — descomente a linha abaixo:
+#memory=4GB
+#
+# Máquina de 16 GB — descomente a linha abaixo (folga de mais de
+# 2 GB sobre o uso do stack, e sobram 10 GB para o Windows):
+#memory=6GB
+
+# ---- AJUSTE 2: sem área de transbordo --------------------------------
+# O que faz: desliga o arquivo de troca em disco da camada.
+# Sem ele: quando a memória falta, a camada transborda para o disco —
+# o que esconde o problema (nada quebra, tudo só fica lento) e
+# destrói o tempo de resposta. É melhor faltar memória e saber do
+# que transbordar e não saber por que está lento.
+swap=0
+
+# ---- AJUSTE 3: recuperação gradual de memória ligada -----------------
+# O que faz: devolve ao Windows a memória que os containers
+# libertam, de forma gradual.
+# Sem ele: a memória tomada pelos containers NÃO volta ao sistema
+# nem depois que eles param — é a causa do "fechei tudo e continua
+# comendo memória". É o ajuste que derruba o consumo inerte para
+# os 200 a 300 MB citados acima.
+autoMemoryReclaim=gradual

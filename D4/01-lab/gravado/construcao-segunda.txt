@@ -1,0 +1,72 @@
+$ docker build -t lab01 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.19kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.8s
+
+#2 [internal] load metadata for docker.io/library/python:3.12
+#2 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 840B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 583B done
+#5 DONE 0.1s
+
+#6 [construcao 1/4] FROM docker.io/library/python:3.12@sha256:cd7c412d000912f29075a1b8803e43cb2f38bb67f104019df526df5ceaf30569
+#6 resolve docker.io/library/python:3.12@sha256:cd7c412d000912f29075a1b8803e43cb2f38bb67f104019df526df5ceaf30569
+#6 resolve docker.io/library/python:3.12@sha256:cd7c412d000912f29075a1b8803e43cb2f38bb67f104019df526df5ceaf30569 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/4] FROM docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#7 resolve docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea 0.1s done
+#7 DONE 0.1s
+
+#8 [construcao 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [construcao 3/4] COPY requirements.txt .
+#9 CACHED
+
+#10 [construcao 4/4] RUN mkdir -p /instalado && pip install --no-cache-dir --prefix=/instalado -r requirements.txt
+#10 CACHED
+
+#11 [stage-1 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 3/4] COPY --from=construcao /instalado /usr/local
+#12 CACHED
+
+#13 [stage-1 4/4] COPY src/ ./src/
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers done
+#14 exporting manifest sha256:24305dd5cd0e00da7e1d69ad7df11cdaf379a2bca535d6e58673aed013aabeb4
+#14 exporting manifest sha256:24305dd5cd0e00da7e1d69ad7df11cdaf379a2bca535d6e58673aed013aabeb4 0.2s done
+#14 exporting config sha256:4d7c633d5334c9d3cec63d685b17db8cedd7a2b3bd6ed001b11c4a9a1b486985
+#14 exporting config sha256:4d7c633d5334c9d3cec63d685b17db8cedd7a2b3bd6ed001b11c4a9a1b486985 0.0s done
+#14 exporting attestation manifest sha256:df324939d6ea68adee0c12a10279e3b222fd2e4bbdf5ba74e741ccf14dc89c9c 0.1s done
+#14 exporting manifest list sha256:841bf41ce2c4c698b9ff13d6466e65a1fd42abe6f0d288652f8f56fcdeace865
+#14 exporting manifest list sha256:841bf41ce2c4c698b9ff13d6466e65a1fd42abe6f0d288652f8f56fcdeace865 0.0s done
+#14 naming to docker.io/library/lab01:latest done
+#14 unpacking to docker.io/library/lab01:latest 0.0s done
+#14 DONE 0.4s
+
+real	0m2.204s
+user	0m0.030s
+sys	0m0.045s
+
+$ docker images lab01
+IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA
+lab01:latest   cd2f4185f8ea        206MB         49.8MB        
