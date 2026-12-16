@@ -1,0 +1,48 @@
+# docker-compose.completo.yml — Laboratório 02 (D4-E2, slides 15 e 16).
+#
+# Dois serviços: o banco e a SUA imagem de ontem. As marcações ┌ PREENCHER ┐
+# dizem o que falta; nada mais muda. O arquivo do perfil leve, ao lado, traz a
+# versão dele para leitura — o que muda entre os perfis é uma linha do ambiente.
+#
+# Subida:  docker compose -f infra/docker-compose.completo.yml up --build -d
+
+# ┌ PREENCHER 1 ┐ O nome do projeto, declarado — sem isto o Compose deduz o
+# nome da pasta. O do arquivo do perfil leve precisa ser DIFERENTE deste
+# (o enunciado diz por que; você vai ver o sintoma em breve se não for):
+name: ???
+
+services:
+  banco:
+    # A versão é FIXA, e não por acaso: `latest` muda embaixo de você. Esta é
+    # a versão que o pacote de abertura mandou baixar na véspera.
+    image: pgvector/pgvector:0.8.6-pg16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: projeto
+    # ┌ PREENCHER 2 ┐ O volume nomeado, montado em /var/lib/postgresql/data —
+    # é ele que guarda o dado fora do ciclo de vida do container:
+    volumes: ???
+    # ┌ PREENCHER 3 ┐ A verificação de saúde: um comando que responde rápido
+    # (o banco tem um próprio, o pg_isready), com intervalo e número de
+    # tentativas:
+    healthcheck: ???
+    restart: unless-stopped
+
+  app:
+    # A sua imagem de ontem, construída a partir da raiz do projeto —
+    # este arquivo mora em infra/, então o contexto é a pasta de cima.
+    build:
+      context: ..
+    # A demonstração do enunciado, seção 0. Troque SEU_PACOTE pelo nome do seu.
+    command: ["python", "-m", "SEU_PACOTE.demo_banco"]
+    environment:
+      # A linha que dá nome ao laboratório: `banco` é o NOME DO SERVIÇO, e é
+      # por este nome — não por localhost, não por porta publicada — que a
+      # aplicação o alcança na rede interna do Compose.
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
+    depends_on:
+      banco:
+        # ┌ PREENCHER 4 ┐ A condição que espera a SAÚDE do banco, e não apenas
+        # que o processo dele tenha começado:
+        condition: ???
+    restart: "no"

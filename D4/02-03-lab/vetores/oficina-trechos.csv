@@ -1,0 +1,51 @@
+id,caminho,trecho,criado_em
+1,brutos/os-001.txt,Cliente relata ruído metálico ao frear em descida. Solicitada inspeção do sistema de freios e das pastilhas.,2025-10-01
+2,brutos/os-002.txt,Veículo apresenta vibração no volante acima de 80 km/h. Suspeita de balanceamento das rodas dianteiras.,2025-10-07
+3,brutos/os-003.txt,"O carro do cliente não pega de manhã, só depois que esquenta. Já trocou bateria e continua.",2025-10-14
+4,brutos/os-004.txt,Dificuldade de partida a frio; motor exige várias tentativas pela manhã antes de entrar em funcionamento.,2025-10-21
+5,brutos/os-005.txt,"Revisão de 40 mil quilômetros: troca de óleo, filtros de ar e combustível, e verificação geral de mangueiras.",2025-10-27
+6,brutos/os-006.txt,Ar-condicionado gelando pouco. Medida de pressão do sistema indicou carga de gás abaixo do especificado.,2025-11-03
+7,brutos/os-007.txt,Farol dianteiro esquerdo com embaçamento interno persistente após chuva. Avaliar vedação do conjunto óptico.,2025-11-10
+8,brutos/os-008.txt,Cliente reclama que o painel acende luz de injeção há duas semanas. Leitura de código apontou sonda lambda.,2025-11-17
+9,brutos/os-009.txt,"Troca da correia dentada programada para a próxima semana, junto com tensionador e bomba d'água.",2025-11-23
+10,brutos/os-010.txt,Suspensão traseira batendo em lombada com barulho oco. Verificar batentes e coxins das molas.,2025-11-30
+11,brutos/os-011.txt,Consumo de combustível subiu vinte por cento no último mês sem mudança de rota. Diagnóstico de injeção solicitado.,2025-12-07
+12,brutos/os-012.txt,Pneu dianteiro direito com desgaste irregular na borda interna. Suspensão de alinhamento e geometria.,2025-12-14
+13,brutos/os-013.txt,"Câmbio manual com dificuldade de engatar a segunda marcha, principalmente com o carro parado.",2025-12-20
+14,brutos/os-014.txt,Escape com barulho alto próximo ao motor. Coletores com trinca aparente solda provisória antiga.,2025-12-27
+15,brutos/os-015.txt,Bateria nova descarregando em dois dias parado. Teste de corrente de fuga no sistema elétrico.,2026-01-03
+16,brutos/os-016.txt,Embreagem patinando em subida com carga. Disco no limite; recomendada substituição do kit completo.,2026-01-10
+17,brutos/os-017.txt,Vidro elétrico do passageiro desce mas não sobe. Motor do mecanismo com sintoma clássico de escovas.,2026-01-16
+18,brutos/os-018.txt,Cheiro de queimado no habitáculo após trajeto urbano longo. Inspeção de sistema elétrico e catalisador.,2026-01-23
+19,brutos/os-019.txt,Rodas traseiras travam antes das dianteiras na frenagem. Ajuste do distribuidor de pressão dos freios.,2026-01-30
+20,brutos/os-020.txt,Ruído de rolamento que aumenta em curva à direita. Rolamento da roda traseira esquerda provável causador.,2026-02-05
+21,brutos/os-021.txt,Limpeza de bicos injetores por ultrassom agendada. Cliente relata falhas em marcha lenta há um mês.,2026-02-12
+22,brutos/os-022.txt,Motor superaquecendo no trânsito; ventoinha não aciona no primeiro estágio. Relé térmico sob suspeita.,2026-02-19
+23,brutos/os-023.txt,Dirigibilidade com tremedeira em baixa rotação. Velas e cabos de ignição no fim da vida útil.,2026-02-26
+24,brutos/os-024.txt,Chave presa na ignição e painel sem resposta intermitente. Conector do cilindro de partida a examinar.,2026-03-04
+25,brutos/os-025.txt,Amortecedores dianteiros com óleo vazando. Substituição em par recomendada para manter a estabilidade.,2026-03-11
+26,brutos/os-026.txt,"Cliente pediu revisão pré-viagem: níveis, estepe, macaco, palhetas e documentação do veículo em dia.",2026-03-18
+27,brutos/os-027.txt,Luz de freio permanentemente acesa mesmo sem acionar o pedal. Interruptor do pedal com contato colado.,2026-03-25
+28,brutos/os-028.txt,Direção endurecida nas manobras de estacionamento. Bomba hidráulica com nível baixo de fluido.,2026-03-31
+29,brutos/os-029.txt,Barulho de água atrás do painel ao acelerar. Ar no sistema de arrefecimento após troca recente de líquido.,2026-04-07
+30,brutos/os-030.txt,Catalisador amassado por impacto em pedra. Perda de potência compatível com restrição de escape.,2026-04-14
+31,brutos/os-031.txt,Multímetro indicou alternador carregando abaixo de treze volts com faróis ligados. Retífica avaliada.,2026-04-21
+32,brutos/os-032.txt,Trepidação na carroceria ao frear de alta velocidade. Discos de freio empenados confirmados no torno.,2026-04-27
+33,brutos/os-033.txt,Vazamento de óleo pela junta da tampa de válvulas. Vedação substituída e torque de aperto revisado.,2026-05-04
+34,brutos/os-034.txt,Sensor de estacionamento não detecta obstáculo central traseiro. Dois sensores sem resposta no teste.,2026-05-11
+35,brutos/os-035.txt,Cliente relatou que o rádio reinicia sozinho em pisadores. Alimentação instável na fiação do painel.,2026-05-17
+36,brutos/os-036.txt,Alinhamento feito após troca de pneus; volante centrado e calibragem conforme manual do fabricante.,2026-05-24
+37,brutos/os-037.txt,Mangueira do radiador superior resiliente e inchada. Troca programada para evitar ruptura em rodovia.,2026-05-31
+38,brutos/os-038.txt,Marcha lenta oscilando e carro morrendo no semáforo. Corpo de borboleta com sujeira acumulada.,2026-06-07
+39,brutos/os-039.txt,Chuveirinho do limpador com jato fraco nas duas laterais. Bicos entupidos por resíduo de aditivo.,2026-06-13
+40,brutos/os-040.txt,Fumaça branca constante no escapamento após aquecimento. Suspeita de junta do cabeçote; compressão medida.,2026-06-20
+41,brutos/os-041.txt,Cinto do banco traseiro travado após reboque. Mecanismo de retração substituído sem reparação no tecido.,2026-06-27
+42,brutos/os-042.txt,Revisão periódica concluída; veículo liberado com o checklist assinado e níveis conferidos pelo responsável.,2026-07-04
+43,brutos/os-043.txt,Buzina com som fraco e intermitente em dia de chuva. Contato do volante com oxidação no anel deslizante.,2026-07-10
+44,brutos/os-044.txt,Suspensão pneumática do sedan desce sozinha overnight. Compressor funcionando; válvula com fuga lenta.,2026-07-17
+45,brutos/os-045.txt,Troca de fluido de freio completa com sangramento nos quatro cantos; pedal firmado após o serviço.,2026-07-24
+46,brutos/os-046.txt,Farol alto sem funcionar nos dois lados após instalado kit de led não homologado. Reverso ao original.,2026-07-31
+47,brutos/os-047.txt,Cliente relata cheiro forte de combustível com motor ligado. Mangueira de retorno com fissura no engate.,2026-08-06
+48,brutos/os-048.txt,Rodas dianteiras arrastam em manobra fechada. Achado: medidas de pneu fora da especificação da tabela.,2026-08-13
+49,brutos/os-049.txt,Sistema start-stop desativado sozinho no inverno. Bateria de apoio com capacidade abaixo do nominal.,2026-08-20
+50,brutos/os-050.txt,Trinca no para-brisa em expansão após estalo de brita na estrada. Reparo por resina antes da retífica.,2026-08-26

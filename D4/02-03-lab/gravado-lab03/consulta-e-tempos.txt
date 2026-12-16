@@ -1,0 +1,95 @@
+== PARTE 1 — as consultas e as linhas que elas devolvem ==
+(esta parte responde as perguntas 1, 2 e 3 da folha de observacao. a parte 2,
+mais abaixo, responde a pergunta 4.)
+
+$ psql "$BANCO_URL" -c "SELECT caminho, trecho, vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt') AS distancia FROM documentos ORDER BY distancia LIMIT 5;"
+      caminho      |                                                 trecho                                                 |      distancia      
+-------------------+--------------------------------------------------------------------------------------------------------+---------------------
+ brutos/os-003.txt | O carro do cliente não pega de manhã, só depois que esquenta. Já trocou bateria e continua.            |                   0
+ brutos/os-038.txt | Marcha lenta oscilando e carro morrendo no semáforo. Corpo de borboleta com sujeira acumulada.         | 0.34936056438910157
+ brutos/os-025.txt | Amortecedores dianteiros com óleo vazando. Substituição em par recomendada para manter a estabilidade. | 0.38188311293511956
+ brutos/os-048.txt | Rodas dianteiras arrastam em manobra fechada. Achado: medidas de pneu fora da especificação da tabela. |  0.3994019804780896
+ brutos/os-010.txt | Suspensão traseira batendo em lombada com barulho oco. Verificar batentes e coxins das molas.          | 0.39966163617102546
+(5 rows)
+
+
+$ psql "$BANCO_URL" -c "SELECT caminho, criado_em::date, vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt') AS distancia FROM documentos WHERE criado_em >= '2026-01-01' ORDER BY distancia LIMIT 5;"
+      caminho      | criado_em  |      distancia      
+-------------------+------------+---------------------
+ brutos/os-038.txt | 2026-06-07 | 0.34936056438910157
+ brutos/os-025.txt | 2026-03-11 | 0.38188311293511956
+ brutos/os-048.txt | 2026-08-13 |  0.3994019804780896
+ brutos/os-015.txt | 2026-01-03 |  0.4101458114993968
+ brutos/os-021.txt | 2026-02-12 | 0.41432035098808884
+(5 rows)
+
+
+$ psql "$BANCO_URL" -c "SELECT caminho, vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt') AS distancia FROM documentos WHERE caminho = 'brutos/os-004.txt';"   # onde foi parar o os-004?
+      caminho      |     distancia      
+-------------------+--------------------
+ brutos/os-004.txt | 0.6482445128911323
+(1 row)
+
+
+== PARTE 2 — os tempos, com e sem indice ==
+
+$ psql "$BANCO_URL" -c "EXPLAIN ANALYZE SELECT caminho, vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt') AS distancia FROM documentos ORDER BY distancia LIMIT 5;"   # SEM o índice (DROP INDEX antes)
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=28.08..28.09 rows=5 width=40) (actual time=0.056..0.057 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Seq Scan on documentos documentos_1  (cost=0.00..13.62 rows=1 width=32) (actual time=0.002..0.012 rows=1 loops=1)
+           Filter: (caminho = 'brutos/os-003.txt'::text)
+           Rows Removed by Filter: 49
+   ->  Sort  (cost=14.46..14.58 rows=50 width=40) (actual time=0.055..0.056 rows=5 loops=1)
+         Sort Key: ((documentos.vetor <=> $0))
+         Sort Method: top-N heapsort  Memory: 25kB
+         ->  Seq Scan on documentos  (cost=0.00..13.62 rows=50 width=40) (actual time=0.019..0.034 rows=50 loops=1)
+ Planning Time: 0.515 ms
+ Execution Time: 0.077 ms
+(11 rows)
+
+
+$ psql "$BANCO_URL" -c "CREATE INDEX ON documentos USING hnsw (vetor vector_cosine_ops);"   # índice DE VOLTA (depois da carga, como manda o enunciado)
+CREATE INDEX
+
+$ psql "$BANCO_URL" -c "EXPLAIN ANALYZE SELECT caminho, vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt') AS distancia FROM documentos ORDER BY distancia LIMIT 5;"   # COM o índice
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=28.08..28.09 rows=5 width=40) (actual time=0.060..0.063 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Seq Scan on documentos documentos_1  (cost=0.00..13.62 rows=1 width=32) (actual time=0.002..0.015 rows=1 loops=1)
+           Filter: (caminho = 'brutos/os-003.txt'::text)
+           Rows Removed by Filter: 49
+   ->  Sort  (cost=14.46..14.58 rows=50 width=40) (actual time=0.059..0.060 rows=5 loops=1)
+         Sort Key: ((documentos.vetor <=> $0))
+         Sort Method: top-N heapsort  Memory: 25kB
+         ->  Seq Scan on documentos  (cost=0.00..13.62 rows=50 width=40) (actual time=0.020..0.037 rows=50 loops=1)
+ Planning Time: 0.576 ms
+ Execution Time: 0.133 ms
+(11 rows)
+
+
+---
+(o que vem acima é a saída real, intacta. contexto da máquina que produziu a
+gravação: Windows 10 Pro, Intel Core i7-12700KF, 64 GB, Docker 29.7.2, banco
+pgvector/pgvector:0.8.6-pg16 em container. quem usou esta rota responde as
+QUATRO perguntas do slide 42 sobre este dado e registra o uso na entrega, sem
+penalidade.)
+
+três leituras, para quem responde sobre esta gravação:
+
+1. o operador devolve DISTÂNCIA, e não semelhança: menor é mais perto. a
+   primeira linha da parte 1 é o próprio os-003, a distância zero — a consulta
+   não exclui o registro de referência, então dos cinco só quatro são vizinhos.
+
+2. a pergunta 2 da folha tem a resposta na terceira consulta da parte 1. o
+   os-004 diz a MESMA coisa que o os-003 com palavras técnicas — "dificuldade
+   de partida a frio" contra "não pega de manhã" — e está a 0,648, mais longe
+   que qualquer um dos quatro que entraram. o vetor não aproximou o que dois
+   humanos aproximam sem hesitar. é o conteúdo do laboratório, não um defeito
+   do pacote.
+
+3. na parte 2, nesta escala, o índice não muda a consulta: o planejador escolhe
+   varredura simples mesmo com o índice criado. é a decepção que o slide 42
+   anunciou.)

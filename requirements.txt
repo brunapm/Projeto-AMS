@@ -38,3 +38,6 @@ ruff==0.16.4
 
 # Notebooks locais (quem preferir pode usar o Google Colab)
 jupyterlab==4.6.3
+
+# Banco de dados PostgreSQL (driver)
+psycopg[binary]

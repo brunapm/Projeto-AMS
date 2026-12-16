@@ -1,0 +1,34 @@
+$ docker compose -f infra/docker-compose.completo.yml up -d --wait
+ Network lab02-completo_default Creating 
+ Volume lab02-completo_dados_lab02 Creating 
+ Volume lab02-completo_dados_lab02 Creating 
+ Network lab02-completo_default Creating 
+ Volume lab02-completo_dados_lab02 Created 
+ Volume lab02-completo_dados_lab02 Created 
+ Network lab02-completo_default Created 
+ Network lab02-completo_default Created 
+ Container lab02-completo-banco-1 Creating 
+ Container lab02-completo-banco-1 Created 
+ Container lab02-completo-app-1 Creating 
+ Container lab02-completo-app-1 Created 
+ Container lab02-completo-banco-1 Starting 
+ Container lab02-completo-banco-1 Started 
+ Container lab02-completo-banco-1 Waiting 
+ Container lab02-completo-banco-1 Healthy 
+ Container lab02-completo-app-1 Starting 
+ Container lab02-completo-app-1 Started 
+ Container lab02-completo-banco-1 Waiting 
+ Container lab02-completo-app-1 Waiting 
+ Container lab02-completo-banco-1 Healthy 
+ Container lab02-completo-app-1 Healthy 
+
+$ docker compose -f infra/docker-compose.completo.yml logs app
+app-1  | resultado: visita numero 1 registrada no banco
+
+$ docker compose -f infra/docker-compose.completo.yml logs --timestamps banco | grep -i "ready to accept"
+banco-1  | 2026-09-03T05:39:58.512159115Z 2026-09-03 05:39:58.512 UTC [49] LOG:  database system is ready to accept connections
+banco-1  | 2026-09-03T05:39:59.346008935Z 2026-09-03 05:39:59.345 UTC [1] LOG:  database system is ready to accept connections
+
+$ docker compose -f infra/docker-compose.completo.yml ps
+NAME                     IMAGE                          COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+lab02-completo-banco-1   pgvector/pgvector:0.8.6-pg16   "docker-entrypoint.s…"   banco     8 seconds ago   Up 7 seconds (healthy)   5432/tcp

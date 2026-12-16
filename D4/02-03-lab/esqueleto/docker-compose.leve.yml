@@ -1,0 +1,22 @@
+# docker-compose.leve.yml — Laboratório 02, perfil leve (D4-E2 slides 15 e 16).
+#
+# O perfil leve sobe SÓ a aplicação: o banco é um serviço gerenciado, alcancável
+# pelo endereço que você colar na BANCO_URL. Nenhum container de banco aqui.
+#
+# Subida:  docker compose -f infra/docker-compose.leve.yml up --build -d
+
+# ┌ PREENCHER ┐ O nome do projeto, declarado, e DIFERENTE do do arquivo
+# completo — os dois arquivos moram na mesma pasta `infra/`, e sem nomes
+# próprios o Compose daria aos dois o nome da pasta:
+name: ???
+
+services:
+  app:
+    build:
+      context: ..
+    command: ["python", "-m", "SEU_PACOTE.demo_banco"]
+    environment:
+      # O endereço vem do .env — no perfil leve é a URL do banco gerenciado,
+      # que começa com postgresql://… e termina com o nome da base.
+      BANCO_URL: ${BANCO_URL}
+    restart: "no"

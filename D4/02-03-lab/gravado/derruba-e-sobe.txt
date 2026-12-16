@@ -1,0 +1,34 @@
+$ docker compose -f infra/docker-compose.completo.yml down
+ Container lab02-completo-app-1 Stopping 
+ Container lab02-completo-app-1 Stopped 
+ Container lab02-completo-app-1 Removing 
+ Container lab02-completo-app-1 Removed 
+ Container lab02-completo-banco-1 Stopping 
+ Container lab02-completo-banco-1 Stopped 
+ Container lab02-completo-banco-1 Removing 
+ Container lab02-completo-banco-1 Removed 
+ Network lab02-completo_default Removing 
+ Network lab02-completo_default Removed 
+
+$ docker compose -f infra/docker-compose.completo.yml up -d --wait
+ Network lab02-completo_default Creating 
+ Network lab02-completo_default Creating 
+ Network lab02-completo_default Created 
+ Network lab02-completo_default Created 
+ Container lab02-completo-banco-1 Creating 
+ Container lab02-completo-banco-1 Created 
+ Container lab02-completo-app-1 Creating 
+ Container lab02-completo-app-1 Created 
+ Container lab02-completo-banco-1 Starting 
+ Container lab02-completo-banco-1 Started 
+ Container lab02-completo-banco-1 Waiting 
+ Container lab02-completo-banco-1 Healthy 
+ Container lab02-completo-app-1 Starting 
+ Container lab02-completo-app-1 Started 
+ Container lab02-completo-banco-1 Waiting 
+ Container lab02-completo-app-1 Waiting 
+ Container lab02-completo-banco-1 Healthy 
+container lab02-completo-app-1 exited (0)
+
+$ docker compose -f infra/docker-compose.completo.yml logs app
+app-1  | resultado: visita numero 2 registrada no banco

@@ -1,0 +1,15 @@
+Verificação do Laboratório 02 — o stack mínimo
+arquivo: infra\docker-compose.completo.yml
+aviso de tempo: construir e esperar o banco leva de dezenas de segundos a minutos. Não interrompa.
+--------------------------------------------------------------
+
+[1/3] subindo o conjunto (build + espera de saúde; pode demorar)…
+  ✅ serviços de pé: app, banco
+
+[2/3] rodando a aplicação pela primeira vez…
+  ✅ app-1  | resultado: visita numero 4 registrada no banco
+
+[3/3] derrubando (SEM apagar volumes) e subindo de novo…
+  ✅ a contagem cresceu (4 → 6) — o dado sobreviveu à derrubada
+--------------------------------------------------------------
+✅ critério do slide 15 cumprido — cole esta saída na entrega
