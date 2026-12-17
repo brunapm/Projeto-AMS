@@ -1,0 +1,224 @@
+# docker-compose.yml — perfil completo (Docker local).
+#
+# Seis serviços, na ordem do D4-E2 slide 6 e do D4-E4 slide 5:
+#   banco, objetos, modelo, automacao, rastros, api.
+# Sobe com um comando, a partir da raiz do projeto:
+#   docker compose -f infra/docker-compose.yml --env-file infra/.env up -d --build --wait
+# (ou copie infra/.env para a raiz; o Compose o lê de lá também.)
+#
+# Portas publicadas, e só estas três: a API (8000), o coletor de rastros
+# (6006) e a interface da automação (5678) — as três que alguém abre no
+# navegador. O banco, o armazenamento de objetos e o modelo NÃO publicam
+# porta: são alcançados pela rede interna do Compose, pelos nomes de serviço,
+# que é o que o slide 6 do D4-E2 ensina — "o nome do serviço vira o endereço
+# na rede". A console do armazenamento de objetos fica de fora de propósito:
+# o curso conversa com ele por programa (D4-E2 slide 25), não pela tela.
+#
+# As cinco imagens estão FIXADAS na versão que passou nas provas de 02/09/2026
+# (pgvector 0.8.6 sobre Postgres 16.15, MinIO 2025.7.23, Ollama 0.33.2, n8n 2.37.7,
+# Phoenix 20.5.0). `latest` é a promessa que quebra sozinha: este stack precisa
+# subir igual depois de onze semanas parado e na oferta seguinte. Ao atualizar
+# uma versão, rode as provas de novo — a fixação sem execução só troca um risco
+# por outro.
+#
+# Fixar a versão, porém, não fixa o REGISTRY: o serviço `objetos` mudou de
+# endereço DUAS vezes (Docker Hub → quay.io em 09/2026; quay.io →
+# `bitnamilegacy` em 10/2026, quando nenhuma rota anônima restou para a tag
+# antiga). Ver o comentário no próprio serviço. A lição, para a próxima
+# atualização: uma imagem some do lugar de onde se baixa sem aviso nenhum, e
+# quem confere só a tag não vê. Confira com `docker manifest inspect`, que
+# consulta o registry sem baixar bytes.
+
+# O nome do projeto é declarado, e não deduzido da pasta. Sem esta linha o
+# Compose usa o nome do diretório — que é `infra` para os DOIS arquivos, o
+# completo e o leve — e subir o perfil leve depois do completo substitui a
+# API do stack de pé em vez de criar um segundo conjunto. O sintoma é
+# silencioso: o aluno acha que trocou de perfil e continua com cinco
+# containers rodando.
+name: d4-stack
+
+services:
+  banco:
+    image: pgvector/pgvector:0.8.6-pg16
+    # A imagem pgvector já traz a extensão de vetores instalada (D4-E2, slide 6).
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: projeto
+    # ┌─────────────────────────────────────────────────────────────────────┐
+    # │ POR QUE 256 MB: é a memória de MANUTENÇÃO do banco (a que cria e    │
+    # │ reconstrói índices). Os tutoriais correntes mandam elevá-la para    │
+    # │ 2–4 GB para paralelizar a construção do índice vetorial (HNSW).     │
+    # │ Numa máquina de 8 GB isso estoura a memória e o processo do banco   │
+    # │ é encerrado pelo sistema — o sintoma é o banco morrer NO MEIO da    │
+    # │ criação do índice, sem mensagem clara (P02 §3 da disciplina).       │
+    # │ Se você copiou um comando de tutorial que muda maintenance_work_mem,│
+    # │ voltou ao lugar certo: aqui fica em 256 MB de propósito.            │
+    # └─────────────────────────────────────────────────────────────────────┘
+    command: postgres -c maintenance_work_mem=256MB
+    # A porta do banco é a ÚNICA publicada deste lado do conjunto, e existe
+    # para as ferramentas que rodam na SUA máquina: o `rodar-sql.py` (que
+    # carrega os vetores do item 5) e o `teste-lab03.py`. Quem fala com o
+    # banco de dentro do conjunto continua usando o nome do serviço `banco` —
+    # publicar porta não muda isso em nada.
+    #
+    # O `127.0.0.1:` na frente não é enfeite: sem ele o banco fica exposto
+    # para a rede da sua casa. E se a 5432 já estiver ocupada na sua máquina
+    # (quem tem PostgreSQL instalado), o `up` falha com `port is already
+    # allocated` — a saída é uma linha no `.env`: `PORTA_BANCO=5433`, e a sua
+    # BANCO_URL de fora passa a usar essa porta.
+    ports: ["127.0.0.1:${PORTA_BANCO:-5432}:5432"]
+    volumes: [dados_banco:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d projeto"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  objetos:
+    # O endereço da imagem vem ESCRITO aqui, e não é descuido — é o registro de
+    # três mudanças de dono em treze meses, cada uma medida no dia:
+    #   17/09/2026: `minio/minio` sai do Docker Hub (404 no repositório
+    #               inteiro); o serviço passa a apontar para o quay.io.
+    #   28/10/2026: o quay.io passa a exigir credencial (401), o ghcr nega
+    #               (denied) e o site de descarga do binário responde 410.
+    #               Não sobrou rota anônima para a tag `RELEASE.*`.
+    # A imagem abaixo é o MESMO servidor MinIO — mesmas variáveis, mesmo
+    # console, mesma norma S3 — publicado no Docker Hub pela Bitnami e fixado
+    # numa versão. O repositório `bitnamilegacy` está congelado por decisão do
+    # distribuidor, o que aqui é vantagem: não muda debaixo do pé.
+    #
+    # Antes de trocar este endereço, confira a rota com
+    # `docker manifest inspect <endereço>`, que consulta o registry sem baixar
+    # bytes — fixar a tag não fixa de onde ela desce.
+    image: bitnamilegacy/minio:2025.7.23-debian-12-r3
+    environment:
+      MINIO_ROOT_USER: ${OBJETOS_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${OBJETOS_SECRET_KEY}
+    # Duas diferenças de forma em relação à imagem anterior, as duas medidas:
+    #   1. o servidor já sobe pelo próprio ponto de entrada (com o console em
+    #      9001) — não há `command:` a escrever;
+    #   2. os dados moram em /bitnami/minio/data, e o volume tem NOME NOVO:
+    #      esta imagem roda sem privilégio (usuário 1001) e um volume escrito
+    #      antes pelo servidor como root responde `Permission denied` na
+    #      subida. Trocar de imagem é trocar de volume.
+    volumes: [objetos_dados:/bitnami/minio/data]
+    healthcheck:
+      # A rota de saúde da própria norma. (A imagem traz `mc`, mas sem o
+      # apelido `local` configurado — o `mc ready local` de antes não serve.)
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/minio/health/live || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  modelo:
+    # O serviço não baixa nada na subida (D4-E3, slide 24): o download do
+    # modelo é tarefa do aluno, no intervalo, e o stack sobe sem ele.
+    # O verifica_stack.py reporta o modelo como ausente, sem falhar.
+    image: ollama/ollama:0.33.2
+    volumes: [dados_modelo:/root/.ollama]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  automacao:
+    image: n8nio/n8n:2.37.7
+    environment:
+      # A chave de cifragem é obrigatória (D4-E4, slide 5): sem ela, as
+      # credenciais que os fluxos guardam ficam em claro no volume.
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      WEBHOOK_URL: http://automacao:5678/
+    volumes: [dados_n8n:/home/node/.n8n]
+    # Sem depends_on do banco, de propósito: a automação guarda o estado dela
+    # no volume nomeado acima, e não no Postgres. Declarar uma dependência que
+    # a configuração não cria atrasa a subida e ensina errado (D4-E4 slide 5).
+    ports: ["5678:5678"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://localhost:5678/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  rastros:
+    # Coletor de rastros em container único, sobre a norma aberta de
+    # telemetria (OTLP) — a rota para DADO SENSÍVEL, não para máquina grande
+    # (docs/08 D-08). O padrão dos dois perfis é a observabilidade hospedada
+    # (Langfuse Cloud); a escolha entre as duas é pela sensibilidade do dado.
+    image: arizephoenix/phoenix:version-20.5.0
+    environment:
+      # Sem esta variável o Phoenix grava o banco dele (phoenix.db) em
+      # /root/.phoenix, DENTRO da camada do container — e o volume nomeado
+      # abaixo fica vazio: `down` sem `-v` apagaria os rastros, o contrário
+      # do que a disciplina ensina. PHOENIX_WORKING_DIR é o caminho da
+      # documentação da própria versão (arize.com/docs/phoenix,
+      # Self-hosting → Configuration, conferido em 14/09/2026): "The
+      # directory in which to save, load, and export data", com o aviso de
+      # que, com SQLite, o diretório deve ser um volume persistente.
+      PHOENIX_WORKING_DIR: /mnt/data
+    ports: ["6006:6006"]
+    volumes: [dados_rastros:/mnt/data]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:6006/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
+      OBJETOS_URL: http://objetos:9000
+      OBJETOS_ACCESS_KEY: ${OBJETOS_ACCESS_KEY}
+      OBJETOS_SECRET_KEY: ${OBJETOS_SECRET_KEY}
+      OBJETOS_BUCKET: ${OBJETOS_BUCKET:-projeto}
+      MODELO_ORIGEM: ${MODELO_ORIGEM:-local}
+      MODELO_URL: http://modelo:11434/v1
+      MODELO_NOME: ${MODELO_NOME:-qwen2.5:3b-instruct-q4_K_M}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL}
+      AUTOMACAO_URL: http://automacao:5678
+      RASTROS_DESTINO: ${RASTROS_DESTINO:-local}
+      RASTROS_URL: ${RASTROS_URL:-http://rastros:6006}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY}
+      LANGFUSE_HOST: ${LANGFUSE_HOST}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    # A API tem verificação de saúde como qualquer outro serviço, e por um
+    # motivo que a disciplina inteira ensina: sem ela, `up --wait` devolve o
+    # terminal assim que o container está RODANDO, e não quando ele está
+    # PRONTO. A preparação da subida — extensão de vetores, tabela, os cinco
+    # prefixos do bucket — ainda está em curso, e o verificador executado logo
+    # em seguida acusa três falhas num stack que está certo. O servidor só
+    # aceita conexão depois que a preparação termina, então uma resposta desta
+    # rota é exatamente o sinal de "pronto" (D4-E2 slide 14).
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 5s
+    depends_on:
+      # A condição de dependência com verificação de saúde é o defeito
+      # número um da devolutiva do D4-E3 (slide 4): sem ela, o stack sobe na
+      # máquina rápida de quem escreveu e falha na de quem corrige.
+      banco:
+        condition: service_healthy
+      objetos:
+        condition: service_healthy
+      modelo:
+        condition: service_started
+      automacao:
+        condition: service_healthy
+      rastros:
+        condition: service_started
+
+volumes:
+  dados_banco:
+  objetos_dados:
+  dados_modelo:
+  dados_n8n:
+  dados_rastros:

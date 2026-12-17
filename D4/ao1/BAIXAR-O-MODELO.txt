@@ -1,0 +1,51 @@
+BAIXAR O MODELO PEQUENO — dois minutos de trabalho, na véspera da segunda
+sexta. O download é de 1,9 GB; na aula, com a turma inteira na mesma rede,
+ele não termina.
+
+São dois comandos, e eles são estes. Nada a substituir.
+
+
+1) A IMAGEM DO SERVIÇO (faça isto primeiro, de qualquer pasta):
+
+    docker pull ollama/ollama:0.33.2
+
+
+2) O MODELO. Com o stack de pé, da RAIZ do projeto (a pasta que tem a
+   subpasta infra/):
+
+    docker compose -f infra/docker-compose.yml exec modelo ollama pull qwen2.5:3b-instruct-q4_K_M
+
+   Esse é o arquivo do stack de referência, deste pacote. Se você está no SEU
+   projeto, troque o nome do arquivo pelo seu — nos laboratórios ele se chama
+   infra/docker-compose.completo.yml:
+
+    docker compose -f infra/docker-compose.completo.yml exec modelo ollama pull qwen2.5:3b-instruct-q4_K_M
+
+   O `modelo` não é para trocar: é o NOME DO SERVIÇO no arquivo de
+   orquestração, e o Compose descobre o container a partir dele. (Por isso
+   não há `<container-do-modelo>` nenhum aqui: com `docker compose exec`,
+   você não precisa saber o nome do container.)
+
+
+CONFERIR, depois:
+
+    docker compose -f infra/docker-compose.yml exec modelo ollama list
+
+   Esperado: uma linha com o modelo e o tamanho. Se a saída vier só com os
+   títulos das colunas e nada embaixo (NAME / ID / SIZE / MODIFIED), o
+   download ainda não foi feito — e não houve erro nenhum.
+
+
+SE O STACK NÃO ESTIVER DE PÉ, suba antes, da mesma pasta:
+
+    docker compose -f infra/docker-compose.yml up --wait
+
+   O serviço do modelo NÃO baixa nada na subida, de propósito: o stack sobe
+   sem o modelo, e o `medir.py` do laboratório 05 avisa quando ele ainda não
+   está lá. Baixar é tarefa sua, no intervalo.
+
+
+QUEM NÃO CONSEGUIR BAIXAR usa as respostas gravadas do pacote do laboratório
+05 (MODELO_ORIGEM=gravado), sem prejuízo nenhum na nota. O que o laboratório
+avalia é a comparação entre as duas rotas e o que você conclui dela, não a sua
+largura de banda.

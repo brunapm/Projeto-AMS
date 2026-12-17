@@ -1,0 +1,38 @@
+# O que NUNCA vai para o repositório (D4-E4 slide 20).
+#
+# Publicar é o momento em que o seu projeto deixa de ser só seu: o repositório
+# é lido pelo provedor, e no plano gratuito do Render ele costuma ser PÚBLICO.
+# Um `.env` enviado por engano publica a senha do seu banco e as suas chaves
+# para qualquer pessoa — e apagar o arquivo depois NÃO resolve: ele continua no
+# histórico do Git. A única saída, nesse caso, é trocar todas as credenciais.
+#
+# Este arquivo vai para a RAIZ do seu projeto, antes do primeiro `git add`.
+
+# ── segredos ────────────────────────────────────────────────────────────────
+.env
+*.env
+!.env.example
+infra/.env
+
+# ── ambiente e cache locais ─────────────────────────────────────────────────
+.venv
+venv
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ── dados do domínio (slide 24: base com dado real não vai ao ar) ───────────
+data/
+dados/
+
+# ── lixo do sistema ─────────────────────────────────────────────────────────
+desktop.ini
+.DS_Store
+
+# ── os pacotes do curso, se você os descompactar DENTRO do projeto ──────────
+# Eles são material de aula, não são o seu sistema: ficam fora do repositório.
+# `*.zip` com o asterisco — a linha `.zip` sozinha casa só com um arquivo
+# chamado literalmente `.zip`, e deixa passar `D4-07-publicar.zip` (medido).
+# E `D[0-9]*-*/` cobre as doze disciplinas, não só a quarta.
+*.zip
+D[0-9]*-*/

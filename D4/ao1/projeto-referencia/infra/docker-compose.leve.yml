@@ -1,0 +1,60 @@
+# docker-compose.leve.yml — perfil leve (serviços gerenciados).
+#
+# Não é sobreposto ao arquivo completo: é usado SOZINHO, e sobe só o que o
+# perfil leve realmente hospeda — a API. Banco, objetos, modelo e observabilidade
+# são serviços externos apontados por variável:
+#
+#   docker compose -f infra/docker-compose.leve.yml --env-file infra/.env up -d --build --wait
+#
+# Mesmo código de aplicação, zero linha de diferença (D4-E2 slide 25, D4-E3
+# slide 25): a única coisa que muda é o .env — BANCO_URL do Neon (que nunca
+# apaga a base por inatividade), rota S3 do Supabase Storage, MODELO_ORIGEM=api
+# (Gemini Flash) e observabilidade hospedada. Se você precisar alterar algo em
+# src/ ou api/ para o perfil leve funcionar, PARE E REPORTE: a configuração não
+# está saindo do ambiente em algum ponto.
+
+# Nome de projeto próprio, diferente do `d4-stack` do perfil completo. Os dois
+# arquivos moram na mesma pasta, e sem esta linha o Compose daria a ambos o
+# nome do diretório (`infra`): subir o leve depois do completo substituiria a
+# API do stack de pé, deixando os outros cinco containers rodando sem que
+# ninguém percebesse.
+name: d4-stack-leve
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      BANCO_URL: ${BANCO_URL}                  # Neon (postgresql://…neon.tech/…)
+      OBJETOS_URL: ${OBJETOS_URL}              # rota S3 do Supabase Storage
+      OBJETOS_ACCESS_KEY: ${OBJETOS_ACCESS_KEY}
+      OBJETOS_SECRET_KEY: ${OBJETOS_SECRET_KEY}
+      OBJETOS_BUCKET: ${OBJETOS_BUCKET:-projeto}
+      MODELO_ORIGEM: api                       # Gemini Flash no lugar do local
+      MODELO_URL: ${MODELO_URL}
+      MODELO_NOME: ${MODELO_NOME}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL}
+      AUTOMACAO_URL: ${AUTOMACAO_URL}          # n8n Cloud, ou vazio (fluxo em Python)
+      RASTROS_DESTINO: ${RASTROS_DESTINO:-hospedado}
+      RASTROS_URL: ${RASTROS_URL}              # vazio: a rota hospedada usa LANGFUSE_*
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY}
+      LANGFUSE_HOST: ${LANGFUSE_HOST}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    # A API tem verificação de saúde como qualquer outro serviço, e por um
+    # motivo que a disciplina inteira ensina: sem ela, `up --wait` devolve o
+    # terminal assim que o container está RODANDO, e não quando ele está
+    # PRONTO. A preparação da subida — extensão de vetores, tabela, os cinco
+    # prefixos do bucket — ainda está em curso, e o verificador executado logo
+    # em seguida acusa três falhas num stack que está certo. O servidor só
+    # aceita conexão depois que a preparação termina, então uma resposta desta
+    # rota é exatamente o sinal de "pronto" (D4-E2 slide 14).
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 5s

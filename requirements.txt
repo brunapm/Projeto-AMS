@@ -40,4 +40,7 @@ ruff==0.16.4
 jupyterlab==4.6.3
 
 # Banco de dados PostgreSQL (driver)
-psycopg[binary]
+psycopg[binary]==3.2.13
+
+# Boto3 (cliente AWS S3, usado para MinIO e Supabase Storage)
+boto3==1.36.6

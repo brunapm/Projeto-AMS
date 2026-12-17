@@ -1,0 +1,51 @@
+id,caminho,trecho,criado_em
+1,brutos/os-001.txt,A prensa 3 tá dando uns trancos no fim do curso e fazendo um barulho de batida.,2025-10-01
+2,brutos/os-002.txt,Impacto no ponto morto inferior da prensa hidráulica; verificar amortecimento e válvula de desaceleração.,2025-10-08
+3,brutos/os-003.txt,Vazamento de óleo na mangueira de alta pressão da prensa hidráulica. Substituir mangueira e conexões.,2025-10-15
+4,brutos/os-004.txt,Cortina de luz da prensa excêntrica não interrompe o ciclo quando a mão entra na área. Bloquear a máquina até o reparo.,2025-10-22
+5,brutos/os-005.txt,"O motor da esteira tá esquentando demais, dá pra sentir o calor de longe.",2025-10-29
+6,brutos/os-006.txt,Sobreaquecimento do motor de acionamento do transportador; medir corrente e verificar ventilação forçada.,2025-11-05
+7,brutos/os-007.txt,Correia transportadora desalinhada raspando na estrutura lateral. Ajustar tambor de retorno.,2025-11-12
+8,brutos/os-008.txt,Rolete da esteira travado fazendo a correia patinar. Trocar rolete e lubrificar mancais.,2025-11-19
+9,brutos/os-009.txt,O pessoal está tomando choque quando encosta na carcaça do torno.,2025-11-26
+10,brutos/os-010.txt,Potencial de toque na carcaça do torno CNC; verificar aterramento e continuidade do condutor de proteção.,2025-12-03
+11,brutos/os-011.txt,"Troca de placa de três castanhas do torno mecânico, com folga excessiva no aperto.",2025-12-10
+12,brutos/os-012.txt,Torno CNC apresenta vibração no acabamento da peça. Verificar rolamentos do eixo-árvore.,2025-12-17
+13,brutos/os-013.txt,A ponte rolante está descendo sozinha um pouquinho quando segura peso.,2025-12-24
+14,brutos/os-014.txt,Deriva da carga na ponte rolante; inspecionar o freio do motor de elevação e ajustar o entreferro.,2025-12-31
+15,brutos/os-015.txt,Cabo de aço da ponte rolante com fios rompidos. Substituir cabo e registrar inspeção.,2026-01-07
+16,brutos/os-016.txt,Botoeira pendente da ponte rolante com botão de emergência quebrado. Trocar antes de liberar o uso.,2026-01-14
+17,brutos/os-017.txt,Disjuntor geral do painel da linha 2 desarmando sem motivo aparente. Termografia no painel.,2026-01-21
+18,brutos/os-018.txt,Substituição de contator queimado no painel de comando do compressor. Desenergizar e bloquear antes.,2026-01-28
+19,brutos/os-019.txt,Cabos com isolação ressecada na bandeja da subestação. Trocar trecho e identificar circuito.,2026-02-04
+20,brutos/os-020.txt,Inversor de frequência da bomba d'água exibindo falha de sobretensão no barramento CC.,2026-02-11
+21,brutos/os-021.txt,Painel elétrico sem porta e com partes vivas expostas no corredor de circulação.,2026-02-18
+22,brutos/os-022.txt,"Manutenção preventiva na subestação de média tensão: limpeza, reaperto e ensaio de isolação.",2026-02-25
+23,brutos/os-023.txt,Tomada industrial derretida na alimentação da máquina de solda. Verificar sobrecarga do circuito.,2026-03-04
+24,brutos/os-024.txt,Iluminação de emergência do galpão não acende no teste mensal. Trocar baterias.,2026-03-11
+25,brutos/os-025.txt,"Troca de telhas quebradas na cobertura do galpão, a oito metros de altura.",2026-03-18
+26,brutos/os-026.txt,Limpeza de calhas no telhado do almoxarifado com uso de cinto e linha de vida.,2026-03-25
+27,brutos/os-027.txt,Substituição de luminária no teto do galpão usando plataforma elevatória.,2026-04-01
+28,brutos/os-028.txt,Pintura da estrutura metálica do mezanino; trabalho acima de dois metros com andaime.,2026-04-08
+29,brutos/os-029.txt,Inspeção da linha de vida instalada na cobertura antes da temporada de manutenção.,2026-04-15
+30,brutos/os-030.txt,"Manutenção no exaustor do telhado, acesso pela escada marinheiro.",2026-04-22
+31,brutos/os-031.txt,Compressor de ar desligando por alta temperatura do óleo. Limpar radiador e trocar filtro.,2026-04-29
+32,brutos/os-032.txt,"Vazamento de ar comprimido nas conexões da linha principal, chiado audível no setor de montagem.",2026-05-06
+33,brutos/os-033.txt,"Bomba centrífuga com cavitação, ruído de pedras dentro da carcaça. Verificar sucção.",2026-05-13
+34,brutos/os-034.txt,Troca do selo mecânico da bomba de recirculação com gotejamento constante.,2026-05-20
+35,brutos/os-035.txt,Cilindro pneumático da linha de envase com movimento lento e irregular. Revisar válvula e vedações.,2026-05-27
+36,brutos/os-036.txt,Unidade hidráulica da injetora com pressão oscilando. Trocar filtro de retorno e analisar o óleo.,2026-06-03
+37,brutos/os-037.txt,"Purgador da linha de vapor travado aberto, perdendo vapor para a atmosfera.",2026-06-10
+38,brutos/os-038.txt,Caldeira com acúmulo de incrustação nos tubos. Programar limpeza química na parada.,2026-06-17
+39,brutos/os-039.txt,Fresadora com ruído no cabeçote. Substituir rolamentos e realinhar o eixo.,2026-06-24
+40,brutos/os-040.txt,Troca do rolamento do mancal dianteiro e alinhamento do motor da máquina.,2026-07-01
+41,brutos/os-041.txt,Análise de vibração indica desbalanceamento no ventilador do coletor de pó.,2026-07-08
+42,brutos/os-042.txt,"Lubrificação programada dos mancais das máquinas da linha 1, conforme plano mensal.",2026-07-15
+43,brutos/os-043.txt,Ferramenta de corte da retificadora com desgaste acima do limite. Substituir rebolo.,2026-07-22
+44,brutos/os-044.txt,Termografia mostra ponto quente na conexão do motor da serra fita.,2026-07-29
+45,brutos/os-045.txt,Bloqueio e etiquetagem de todas as fontes de energia da prensa antes da troca de matriz.,2026-08-05
+46,brutos/os-046.txt,Proteção fixa da polia do motor removida e não recolocada após a última manutenção.,2026-08-12
+47,brutos/os-047.txt,Chave de segurança da porta do centro de usinagem com defeito; a máquina gira de porta aberta.,2026-08-19
+48,brutos/os-048.txt,Botão de emergência da guilhotina não para a lâmina. Interditar a máquina até o reparo.,2026-08-26
+49,brutos/os-049.txt,Troca de matriz da injetora com bloqueio da energia hidráulica e elétrica.,2026-09-02
+50,brutos/os-050.txt,Sensor de presença do robô de solda desativado com fita. Restabelecer o intertravamento.,2026-09-09
