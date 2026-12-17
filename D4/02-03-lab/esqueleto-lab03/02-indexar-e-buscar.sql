@@ -13,7 +13,7 @@
 -- sem aviso). O índice vai com nome e com IF NOT EXISTS para você poder
 -- rodar este arquivo quantas vezes quiser enquanto acerta as consultas —
 -- sem o nome, cada execução criaria mais um índice, em silêncio:
-??? INDEX IF NOT EXISTS documentos_vetor_hnsw
+CREATE INDEX IF NOT EXISTS documentos_vetor_hnsw
     ON documentos USING hnsw (vetor vector_cosine_ops);
 
 -- ┌ PREENCHER 4 ┐ A busca: os cinco trechos mais próximos do registro
@@ -24,7 +24,8 @@ SELECT caminho,
        trecho,
        vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt') AS distancia
 FROM   documentos
-???   -- a cláusula que ordena pela distância e limita a cinco linhas;
+ORDER BY vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt')
+LIMIT 5;
 
 -- ┌ PREENCHER 5 ┐ A MESMA consulta, agora com filtro por data: só os trechos
 -- de 2026 para cá. O filtro entra NA MESMA consulta — antes do ordenar:
@@ -32,5 +33,6 @@ SELECT caminho,
        trecho,
        vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt') AS distancia
 FROM   documentos
-???   -- a cláusula que filtra por criado_em;
-???   -- a cláusula que ordena pela distância e limita a cinco linhas;
+WHERE  criado_em >= '2026-01-01'
+ORDER BY vetor <=> (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-003.txt')
+LIMIT 5;

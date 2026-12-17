@@ -1,0 +1,62 @@
+Verificação do Laboratório 03 — o índice do meu domínio
+--------------------------------------------------------------
+[1/5] extensão de vetores…
+  ✅ extensão vector ativa
+[2/5] tabela documentos com as colunas do slide 36…
+  ✅ id, caminho, trecho, criado_em, vetor
+[3/5] cinquenta documentos carregados…
+  ✅ 50 documentos
+[4/5] o índice vetorial existe (e foi criado DEPOIS da carga)…
+  ✅ índice hnsw com vector_cosine_ops
+[5/5] a busca: cinco linhas, distância crescente, filtro por data…
+  ✅ cinco linhas, distâncias 0.000…0.400 crescentes (3.0 ms)
+  ✅ filtro por data na mesma consulta: 5 linhas, todas de 2026 (33.2 ms)
+--------------------------------------------------------------
+✅ critério do slide 41 cumprido — cole esta saída na entrega
+
+Sem filtro de tempo:
+  — linha 1
+      caminho   : brutos/os-003.txt
+      trecho    : O carro do cliente não pega de manhã, só depois que esquenta. Já trocou bateria e continua.
+      distancia : 0.0
+  — linha 2
+      caminho   : brutos/os-038.txt
+      trecho    : Marcha lenta oscilando e carro morrendo no semáforo. Corpo de borboleta com sujeira acumulada.
+      distancia : 0.34936056438910157
+  — linha 3
+      caminho   : brutos/os-025.txt
+      trecho    : Amortecedores dianteiros com óleo vazando. Substituição em par recomendada para manter a estabilidade.
+      distancia : 0.38188311293511956
+  — linha 4
+      caminho   : brutos/os-048.txt
+      trecho    : Rodas dianteiras arrastam em manobra fechada. Achado: medidas de pneu fora da especificação da tabela.
+      distancia : 0.3994019804780896
+  — linha 5
+      caminho   : brutos/os-010.txt
+      trecho    : Suspensão traseira batendo em lombada com barulho oco. Verificar batentes e coxins das molas.
+      distancia : 0.39966163617102546
+2026:
+  — linha 1
+      caminho   : brutos/os-038.txt
+      trecho    : Marcha lenta oscilando e carro morrendo no semáforo. Corpo de borboleta com sujeira acumulada.
+      distancia : 0.34936056438910157
+  — linha 2
+      caminho   : brutos/os-025.txt
+      trecho    : Amortecedores dianteiros com óleo vazando. Substituição em par recomendada para manter a estabilidade.
+      distancia : 0.38188311293511956
+  — linha 3
+      caminho   : brutos/os-048.txt
+      trecho    : Rodas dianteiras arrastam em manobra fechada. Achado: medidas de pneu fora da especificação da tabela.
+      distancia : 0.3994019804780896
+  — linha 4
+      caminho   : brutos/os-015.txt
+      trecho    : Bateria nova descarregando em dois dias parado. Teste de corrente de fuga no sistema elétrico.
+      distancia : 0.4101458114993968
+  — linha 5
+      caminho   : brutos/os-021.txt
+      trecho    : Limpeza de bicos injetores por ultrassom agendada. Cliente relata falhas em marcha lenta há um mês.
+      distancia : 0.41432035098808884
+
+Dois resultados surpreendentes:
+- os-004 não apareceu, e é muito parecido com os-003. os-015 também menciona bateria mas a distância não é próxima.
+- Como existe um limite de 5 na busca, mesmo que os vetores não tenham relação eles aparecem (problema de bateria com marcha lenta, rodas, amortecedores).

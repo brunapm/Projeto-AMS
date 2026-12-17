@@ -16,6 +16,7 @@ services:
     # A versão é FIXA, e não por acaso: `latest` muda embaixo de você. Esta é
     # a versão que o pacote de abertura mandou baixar na véspera.
     image: pgvector/pgvector:0.8.6-pg16
+    ports: ["127.0.0.1:5432:5432"] 
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: projeto
